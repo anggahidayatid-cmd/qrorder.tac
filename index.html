@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Order WhatsApp</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .menu-item { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .order-box { margin-top: 20px; background: #25D366; color: white; padding: 15px; border: none; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .qty-input { width: 40px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <h2>☕ Treat a cup </h2>
+    <p>Pilih menu dan klik tombol di bawah untuk pesan via WhatsApp.</p>
+
+    <div id="katalog">
+        <div class="menu-item">
+            <div>
+                <strong>Kopi Susu Gula Aren</strong><br>
+                <span>Rp 15.000</span>
+            </div>
+            <input type="number" class="qty" data-nama="Kopi Susu Gula Aren" data-harga="15000" value="0" min="0" class="qty-input">
+        </div>
+
+        <div class="menu-item">
+            <div>
+                <strong>Croissant Cokelat</strong><br>
+                <span>Rp 20.000</span>
+            </div>
+            <input type="number" class="qty" data-nama="Croissant Cokelat" data-harga="20000" value="0" min="0" class="qty-input">
+        </div>
+    </div>
+
+    <input type="text" id="nomorMeja" placeholder="Nomor Meja" style="width: 100%; padding: 10px; margin-top: 10px; box-sizing: border-box;">
+
+    <button class="order-box" onclick="kirimWA()">Kirim Pesanan ke WhatsApp</button>
+
+    <script>
+        function kirimWA() {
+            const noHP = "6285165217586"; // GANTI DENGAN NOMOR WHATSAPP ANDA
+            const items = document.querySelectorAll('.qty');
+            const meja = document.getElementById('nomorMeja').value;
+            let pesan = `*PESANAN BARU (Meja: ${meja})*\n--------------------------\n`;
+            let total = 0;
+
+            items.forEach(item => {
+                if (parseInt(item.value) > 0) {
+                    let subtotal = parseInt(item.value) * parseInt(item.getAttribute('data-harga'));
+                    pesan += `- ${item.getAttribute('data-nama')} x${item.value} = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+                    total += subtotal;
+                }
+            });
+
+            if (total === 0) {
+                alert("Silakan pilih minimal 1 menu.");
+                return;
+            }
+
+            pesan += `--------------------------\n*Total Tagihan: Rp ${total.toLocaleString('id-ID')}*`;
+            
+            // Generate URL WhatsApp
+            const url = `https://wa.me/${noHP}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
